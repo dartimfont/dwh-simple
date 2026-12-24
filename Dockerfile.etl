@@ -10,6 +10,4 @@ COPY etl/ ./etl/
 
 COPY data/ ./data/
 
-COPY data/ ./dags/
-
-# CMD ["python", "-m", "dags.dwh_pipeline"]
+CMD ["sh", "-c", "python -m etl.extract_load && python -m etl.transform && python -m etl.validate"]
